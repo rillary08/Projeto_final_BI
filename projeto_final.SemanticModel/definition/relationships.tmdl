@@ -1,0 +1,5 @@
+relationship 1c1bc51b-800f-4d34-af90-8c20b6bf40a0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_movimentacoes.data_movimentacoes
+	toColumn: LocalDateTable_241db914-fc0f-485b-9ab8-647383eda070.Date
+

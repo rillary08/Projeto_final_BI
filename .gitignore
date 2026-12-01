@@ -1,0 +1,6 @@
+data/
+*.csv
+*.txt
+*.7z
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

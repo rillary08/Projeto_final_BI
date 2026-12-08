@@ -2,7 +2,6 @@
 
 **Duração prevista:** 12 minutos (faixa aceitável: 10–15 minutos)  
 **Tema:** Movimentações do Novo CAGED no Distrito Federal, competências de 2025  
-**Participantes:** preencher os nomes e distribuir os blocos antes da apresentação.
 
 | Tempo | Bloco | Fala |
 |---|---|---|

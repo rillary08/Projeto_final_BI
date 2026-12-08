@@ -1,0 +1,7 @@
+role Apenas_Admissoes
+	modelPermission: read
+
+	tablePermission fato_movimentacoes = [saldomovimentacao] == 1
+
+	annotation PBI_Id = 407610d9964f47c28f7cf092ef54ca42
+

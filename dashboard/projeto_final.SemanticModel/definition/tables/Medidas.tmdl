@@ -1,0 +1,128 @@
+table Medidas
+	lineageTag: a33e8e49-113c-4469-9161-aa40b28f739d
+
+	measure 'Total Movimentações' =
+			
+			COUNTROWS(fato_movimentacoes)
+		formatString: 0
+		lineageTag: fd77b764-b1ab-41e5-8aa7-132f29c58b04
+
+	measure 'Total Admissões' =
+			
+			CALCULATE(
+			    COUNTROWS(fato_movimentacoes),
+			    fato_movimentacoes[saldomovimentacao] = 1
+			)
+		formatString: 0
+		lineageTag: 304ca066-eb14-49da-9da7-fe6a0568e07e
+
+	measure 'Total Desligamentos' =
+			
+			CALCULATE(
+			    COUNTROWS(fato_movimentacoes),
+			    fato_movimentacoes[saldomovimentacao] = -1
+			)
+		formatString: 0
+		lineageTag: c7f58862-e699-46d4-870f-c2bf218b7ed8
+
+	measure 'Saldo de Empregos' =
+			
+			[Total Admissões] - [Total Desligamentos]
+		formatString: 0
+		lineageTag: 5e38e1b6-6409-41d1-8c21-1f65f9916561
+
+	measure 'Salário Médio' =
+			
+			AVERAGE(fato_movimentacoes[salario_valido])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: d6756727-d85a-4bbb-8241-a109f641b226
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Percentual de Admissões' =
+			
+			DIVIDE(
+			    [Total Admissões],
+			    [Total Movimentações],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9b6d25c6-2a8d-4bd2-bd9d-b0dc8872c3d2
+
+	measure 'Percentual de Desligamentos' =
+			
+			DIVIDE(
+			    [Total Desligamentos],
+			    [Total Movimentações],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1b7251db-23ab-4f90-b4d7-d6f38da83daa
+
+	measure 'Salário Médio por Admissão' =
+			
+			CALCULATE(
+			    AVERAGE(fato_movimentacoes[salario_valido]),
+			    fato_movimentacoes[saldomovimentacao] = 1
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 48ba302c-206f-4e0c-83f7-0ea63d819eb6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Salário Médio por Desligamento' =
+			
+			CALCULATE(
+			    AVERAGE(fato_movimentacoes[salario_valido]),
+			    fato_movimentacoes[saldomovimentacao] = -1
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 87f9702c-5656-48ef-80fa-fc062a756df4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Movimentações com Salário Válido' =
+			
+			CALCULATE(
+			    COUNTROWS(fato_movimentacoes),
+			    NOT(ISBLANK(fato_movimentacoes[salario_valido]))
+			)
+		formatString: 0
+		lineageTag: 9f6a13b3-a6e2-4c50-8312-00c90ea722a9
+
+	measure 'Percentual com Salário Válido' =
+			
+			DIVIDE(
+			    [Movimentações com Salário Válido],
+			    [Total Movimentações],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c3df7b31-af11-415b-a946-ece2eef7d0e6
+
+	measure 'Saldo Acumulado de Empregos' =
+			
+			CALCULATE(
+			    [Saldo de Empregos],
+			    FILTER(
+			        ALLSELECTED(dCalendario[Data]),
+			        dCalendario[Data] <= MAX(dCalendario[Data])
+			    )
+			)
+		formatString: 0
+		lineageTag: 1521cd85-8691-44cd-bb9f-9d505cb54769
+
+	column Organização
+		lineageTag: 287ddc7f-4b03-48d8-8305-c8a81cb28756
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Organização]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Organização", "Medidas DAX")
+
+	annotation PBI_Id = 91624f06782d489aa67740a60aeb2213
+

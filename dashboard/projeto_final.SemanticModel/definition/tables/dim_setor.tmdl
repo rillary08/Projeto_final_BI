@@ -1,0 +1,57 @@
+table dim_setor
+	lineageTag: 1cdebad0-d4bf-45c4-81ad-049308c75e55
+
+	column secao
+		dataType: string
+		lineageTag: b7e0f28f-e46f-41e5-ad6a-29146414226b
+		summarizeBy: none
+		sourceColumn: secao
+
+		annotation SummarizationSetBy = Automatic
+
+	column setor
+		dataType: string
+		lineageTag: 2a891aa8-3e8a-465e-b75a-5f197bc4f219
+		summarizeBy: none
+		sourceColumn: setor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_setor = m
+		mode: import
+		source =
+				let
+				    Fonte = fato_movimentacoes,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"secao"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Duplicatas Removidas", each true),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "setor", each if [secao] = "A" then "Agricultura, pecuária e pesca"
+				else if [secao] = "B" then "Indústrias extrativas"
+				else if [secao] = "C" then "Indústrias de transformação"
+				else if [secao] = "D" then "Eletricidade e gás"
+				else if [secao] = "E" then "Água, esgoto e gestão de resíduos"
+				else if [secao] = "F" then "Construção"
+				else if [secao] = "G" then "Comércio e reparação de veículos"
+				else if [secao] = "H" then "Transporte, armazenagem e correio"
+				else if [secao] = "I" then "Alojamento e alimentação"
+				else if [secao] = "J" then "Informação e comunicação"
+				else if [secao] = "K" then "Atividades financeiras e seguros"
+				else if [secao] = "L" then "Atividades imobiliárias"
+				else if [secao] = "M" then "Atividades profissionais, científicas e técnicas"
+				else if [secao] = "N" then "Atividades administrativas e serviços complementares"
+				else if [secao] = "O" then "Administração pública e seguridade social"
+				else if [secao] = "P" then "Educação"
+				else if [secao] = "Q" then "Saúde humana e serviços sociais"
+				else if [secao] = "R" then "Artes, cultura, esporte e recreação"
+				else if [secao] = "S" then "Outras atividades de serviços"
+				else if [secao] = "T" then "Serviços domésticos"
+				else if [secao] = "U" then "Organismos internacionais"
+				else "Não identificado"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"setor", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

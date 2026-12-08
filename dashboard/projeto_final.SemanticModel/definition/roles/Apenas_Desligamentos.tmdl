@@ -1,0 +1,7 @@
+role Apenas_Desligamentos
+	modelPermission: read
+
+	tablePermission fato_movimentacoes = fato_movimentacoes[saldomovimentacao] = -1
+
+	annotation PBI_Id = d7068064a3df49718d9827f5407082f7
+

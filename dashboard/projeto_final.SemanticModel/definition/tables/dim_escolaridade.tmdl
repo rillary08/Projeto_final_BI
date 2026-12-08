@@ -1,0 +1,49 @@
+table dim_escolaridade
+	lineageTag: 1eee24c8-fcc3-4dd7-8156-83d723157090
+
+	column graudeinstrucao
+		dataType: int64
+		formatString: 0
+		lineageTag: c35c6cd8-ffd3-4c1c-af5e-335b7f4a6418
+		summarizeBy: none
+		sourceColumn: graudeinstrucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column escolaridade
+		dataType: string
+		lineageTag: d3f2e2f8-7a88-4b18-89bd-172f9ab06940
+		summarizeBy: none
+		sourceColumn: escolaridade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_escolaridade = m
+		mode: import
+		source =
+				let
+				    Fonte = fato_movimentacoes,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"graudeinstrucao"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Duplicatas Removidas", "escolaridade", each if [graudeinstrucao] = 1 then "Analfabeto"
+				else if [graudeinstrucao] = 2 then "Até 5ª série incompleta"
+				else if [graudeinstrucao] = 3 then "5ª série completa"
+				else if [graudeinstrucao] = 4 then "6ª a 9ª série incompleta"
+				else if [graudeinstrucao] = 5 then "Ensino Fundamental completo"
+				else if [graudeinstrucao] = 6 then "Ensino Médio incompleto"
+				else if [graudeinstrucao] = 7 then "Ensino Médio completo"
+				else if [graudeinstrucao] = 8 then "Ensino Superior incompleto"
+				else if [graudeinstrucao] = 9 then "Ensino Superior completo"
+				else if [graudeinstrucao] = 10 then "Mestrado"
+				else if [graudeinstrucao] = 11 then "Doutorado"
+				else if [graudeinstrucao] = 80 then "Pós-graduação completa"
+				else "Não identificado"),
+				    #"Linhas Classificadas" = Table.Sort(#"Personalização Adicionada",{{"graudeinstrucao", Order.Ascending}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"escolaridade", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

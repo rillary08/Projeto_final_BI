@@ -1,0 +1,25 @@
+relationship d14371dc-8acd-476c-87f9-727686d8986e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Data
+	toColumn: LocalDateTable_c4130421-43a0-429b-baf5-fd91b29a5ab7.Date
+
+relationship AutoDetected_d9bdb7ed-ec5d-4239-994f-464c8cd2c692
+	fromColumn: fato_movimentacoes.secao
+	toColumn: dim_setor.secao
+
+relationship AutoDetected_b5f338ba-578d-4803-8e6a-1305a403e841
+	fromColumn: fato_movimentacoes.graudeinstrucao
+	toColumn: dim_escolaridade.graudeinstrucao
+
+relationship AutoDetected_8be544a1-e913-44f8-a27d-e65b19cd03a2
+	fromColumn: fato_movimentacoes.tipomovimentacao
+	toColumn: dim_tipo_movimentacao.tipomovimentacao
+
+relationship AutoDetected_3b7bee21-30dd-4cf9-9e54-49d53853602c
+	fromColumn: fato_movimentacoes.id_faixa_etaria
+	toColumn: dim_faixa_etaria.id_faixa_etaria
+
+relationship 87f5ae90-2913-9bef-be7e-ee559e6290cc
+	fromColumn: fato_movimentacoes.data_movimentacoes
+	toColumn: dCalendario.Data
+

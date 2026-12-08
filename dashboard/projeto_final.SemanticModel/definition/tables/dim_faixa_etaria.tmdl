@@ -1,0 +1,39 @@
+table dim_faixa_etaria
+	lineageTag: 6d420e4a-940d-4f49-8c8f-174489fefbb2
+
+	column id_faixa_etaria
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bfaad85-0362-4947-909f-03db2aa92e38
+		summarizeBy: none
+		sourceColumn: id_faixa_etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: c799f502-80f4-4cc6-850a-44740e800623
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+		sortByColumn: id_faixa_etaria
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_faixa_etaria = m
+		mode: import
+		source =
+				#table(
+					type table [id_faixa_etaria = Int64.Type, faixa_etaria = text],
+					{
+						{1, "< 18 anos"}, {2, "18 a 24 anos"}, {3, "25 a 29 anos"},
+						{4, "30 a 39 anos"}, {5, "40 a 49 anos"}, {6, "50 a 59 anos"},
+						{7, "60+ anos"}, {8, "Não informado"}
+					}
+				)
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

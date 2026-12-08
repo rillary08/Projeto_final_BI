@@ -1,0 +1,115 @@
+table dCalendario
+	lineageTag: 64678c1b-b2ab-49f5-8f43-677e38a0a783
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a354fd3d-3232-4ffe-9739-bc07607ec14c
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variação
+			isDefault
+			relationship: d14371dc-8acd-476c-87f9-727686d8986e
+			defaultHierarchy: LocalDateTable_c4130421-43a0-429b-baf5-fd91b29a5ab7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 542b430e-b849-44e9-9bc7-e168ee5e2e4d
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: ded840f6-4960-409a-9c28-1e9276e1abf0
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeMes
+		dataType: string
+		lineageTag: 671ed3f7-420a-40eb-8c88-36da277229d5
+		summarizeBy: none
+		sourceColumn: NomeMes
+		sortByColumn: Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 24ddec57-ed1e-4aa7-a5cd-c96451b9b7c0
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    DataInicio = #date(2025, 1, 1),
+				    DataFim = #date(2025, 12, 31),
+				
+				    ListaDatas = List.Dates(
+				        DataInicio,
+				        Duration.Days(DataFim - DataInicio) + 1,
+				        #duration(1, 0, 0, 0)
+				    ),
+				
+				    Tabela = Table.FromList(
+				        ListaDatas,
+				        Splitter.SplitByNothing(),
+				        {"Data"}
+				    ),
+				
+				    TipoData = Table.TransformColumnTypes(
+				        Tabela,
+				        {{"Data", type date}}
+				    ),
+				
+				    Ano = Table.AddColumn(
+				        TipoData,
+				        "Ano",
+				        each Date.Year([Data]),
+				        Int64.Type
+				    ),
+				
+				    Mes = Table.AddColumn(
+				        Ano,
+				        "Mes",
+				        each Date.Month([Data]),
+				        Int64.Type
+				    ),
+				
+				    NomeMes = Table.AddColumn(
+				        Mes,
+				        "NomeMes",
+				        each Date.MonthName([Data], "pt-BR"),
+				        type text
+				    ),
+				
+				    Trimestre = Table.AddColumn(
+				        NomeMes,
+				        "Trimestre",
+				        each "T" & Text.From(Date.QuarterOfYear([Data])),
+				        type text
+				    ),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Trimestre,{{"Ano", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

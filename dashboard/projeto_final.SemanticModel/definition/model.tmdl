@@ -1,0 +1,30 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["caged_bruto","fato_movimentacoes","dim_faixa_etaria","dim_escolaridade","dim_setor","dim_tipo_movimentacao","dCalendario"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fato_movimentacoes
+ref table DateTableTemplate_c03e500c-f00c-4841-8c58-ade984b89f81
+ref table dim_faixa_etaria
+ref table dim_escolaridade
+ref table dim_setor
+ref table dim_tipo_movimentacao
+ref table dCalendario
+ref table LocalDateTable_c4130421-43a0-429b-baf5-fd91b29a5ab7
+ref table Medidas
+
+ref role Apenas_Admissoes
+ref role Apenas_Desligamentos
+
+ref cultureInfo pt-BR
+

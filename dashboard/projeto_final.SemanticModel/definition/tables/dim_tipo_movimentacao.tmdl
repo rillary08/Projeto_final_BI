@@ -1,0 +1,59 @@
+table dim_tipo_movimentacao
+	lineageTag: 5c3b36e8-152c-42cb-862a-b2af0f9c7e97
+
+	column tipomovimentacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 22383db8-0c6d-4806-b689-c7ef35fe77c3
+		summarizeBy: none
+		sourceColumn: tipomovimentacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao_movimentacao
+		dataType: string
+		lineageTag: 815d2869-7f1a-42d0-a998-97f5f1aa1b2b
+		summarizeBy: none
+		sourceColumn: descricao_movimentacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_movimentacoes
+		dataType: string
+		lineageTag: dab6c7de-c128-4ed3-b34b-633acaa7a019
+		summarizeBy: none
+		sourceColumn: grupo_movimentacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tipo_movimentacao = m
+		mode: import
+		source =
+				let
+				    Fonte = fato_movimentacoes,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"tipomovimentacao"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Duplicatas Removidas", "descricao_movimentacao", each if [tipomovimentacao] = 31 then "Demissão sem justa causa"
+				else if [tipomovimentacao] = 32 then "Demissão com justa causa"
+				else if [tipomovimentacao] = 33 then "Culpa recíproca"
+				else if [tipomovimentacao] = 35 then "Reintegração"
+				else if [tipomovimentacao] = 40 then "Desligamento a pedido"
+				else if [tipomovimentacao] = 43 then "Término de contrato por prazo determinado"
+				else if [tipomovimentacao] = 50 then "Aposentadoria"
+				else if [tipomovimentacao] = 60 then "Falecimento"
+				else if [tipomovimentacao] = 90 then "Acordo entre empregado e empregador"
+				else if [tipomovimentacao] = 97 then "Admissão de tipo ignorado"
+				else if [tipomovimentacao] = 98 then "Desligamento de tipo ignorado"
+				else "Não identificado"),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "grupo_movimentacoes", each if List.Contains({35, 97}, [tipomovimentacao])
+				then "Admissão"
+				else if List.Contains({31, 32, 33, 40, 43, 50, 60, 90, 98}, [tipomovimentacao])
+				then "Desligamento"
+				else "Não identificado")
+				in
+				    #"Personalização Adicionada1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

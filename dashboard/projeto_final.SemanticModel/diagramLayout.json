@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 491.42857142857144,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 773.142852783203,
+            "y": 395.00000000000006
+          },
+          "nodeIndex": "fato_movimentacoes",
+          "nodeLineageTag": "0345cd98-6207-416f-8fae-b749b5cbfaa0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 75
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "64678c1b-b2ab-49f5-8f43-677e38a0a783",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 111
+          },
+          "nodeIndex": "dim_escolaridade",
+          "nodeLineageTag": "1eee24c8-fcc3-4dd7-8156-83d723157090",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 111
+          },
+          "nodeIndex": "dim_faixa_etaria",
+          "nodeLineageTag": "6d420e4a-940d-4f49-8c8f-174489fefbb2",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 111
+          },
+          "nodeIndex": "dim_setor",
+          "nodeLineageTag": "1cdebad0-d4bf-45c4-81ad-049308c75e55",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 99
+          },
+          "nodeIndex": "dim_tipo_movimentacao",
+          "nodeLineageTag": "5c3b36e8-152c-42cb-862a-b2af0f9c7e97",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 235
+          },
+          "nodeIndex": "Medidas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

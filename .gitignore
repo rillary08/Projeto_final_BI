@@ -1,5 +1,10 @@
-data/
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+!data/raw/README.md
 *.csv
+!data/caged_df_2025.csv
 *.txt
 *.7z
 **/.pbi/localSettings.json

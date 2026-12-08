@@ -1,0 +1,14 @@
+expression caged_bruto =
+		let
+		    Fonte = Csv.Document(File.Contents("C:\Users\rilla\projeto_CAGED\data\caged_df_2025.csv"),[Delimiter=";", Columns=28, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"competenciamov", Int64.Type}, {"regiao", Int64.Type}, {"uf", Int64.Type}, {"municipio", Int64.Type}, {"secao", type text}, {"subclasse", Int64.Type}, {"saldomovimentacao", Int64.Type}, {"cbo2002ocupacao", Int64.Type}, {"categoria", Int64.Type}, {"graudeinstrucao", Int64.Type}, {"idade", Int64.Type}, {"horascontratuais", type number}, {"racacor", Int64.Type}, {"sexo", Int64.Type}, {"tipoempregador", Int64.Type}, {"tipoestabelecimento", Int64.Type}, {"tipomovimentacao", Int64.Type}, {"tipodedeficiencia", Int64.Type}, {"indtrabintermitente", Int64.Type}, {"indtrabparcial", Int64.Type}, {"salario", type number}, {"tamestabjan", Int64.Type}, {"indicadoraprendiz", Int64.Type}, {"origemdainformacao", Int64.Type}, {"competenciadec", Int64.Type}, {"indicadordeforadoprazo", Int64.Type}, {"unidadesalariocodigo", Int64.Type}, {"valorsalariofixo", type number}}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+		in
+		    #"Linhas Filtradas"
+	lineageTag: 2f652257-ea14-4371-9a59-0b6240a9425d
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

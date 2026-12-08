@@ -3,26 +3,16 @@
 **Duração prevista:** 12 minutos (faixa aceitável: 10–15 minutos)  
 **Tema:** Movimentações do Novo CAGED no Distrito Federal, competências de 2025  
 
-| Tempo | Bloco | Fala |
-|---|---|---|
-| 0:00–1:00 | Abertura e problema de negócio | **[Integrante: __________________]** |
-| 1:00–3:00 | Dados, ETL e arquitetura | **[Integrante: __________________]** |
-| 3:00–5:00 | Modelo semântico e métricas | **[Integrante: __________________]** |
-| 5:00–8:00 | Demonstração ao vivo do dashboard | **[Integrante: __________________]** |
-| 8:00–10:30 | Três conclusões | **[Integrante: __________________]** |
-| 10:30–12:00 | Recomendações, limitações e encerramento | **[Integrante: __________________]** |
 
 ## 0:00–1:00 — Abertura e problema de negócio
 
-**[Integrante: __________________]**
 
-“Nosso projeto acompanha admissões e desligamentos formais registrados no Novo CAGED no Distrito Federal durante 2025. A pergunta que orientou o dashboard foi: como o saldo se comportou ao longo do ano e quais diferenças por mês, setor e perfil etário merecem investigação da gestão? Vamos apresentar registros de movimentação, não pessoas únicas nem o estoque total de empregos.”
+“Meu projeto acompanha admissões e desligamentos formais registrados no Novo CAGED no Distrito Federal durante 2025. A pergunta que orientou o dashboard foi: como o saldo se comportou ao longo do ano e quais diferenças por mês, setor e perfil etário merecem investigação da gestão? Irei apresentar registros de movimentação, não pessoas únicas nem o estoque total de empregos.”
 
 Apresentar o escopo: competências de janeiro a dezembro de 2025, UF 53 e 920.544 linhas no CSV analisado.
 
 ## 1:00–3:00 — Dados, ETL e arquitetura
 
-**[Integrante: __________________]**
 
 Explicar o fluxo em uma frase: arquivos `CAGEDMOV*.txt` → filtro do DF em `src/filtrar_caged_df.py` → CSV tratado em `data/` → Power Query e modelo semântico em `dashboard/` → páginas do relatório PBIP.
 
@@ -35,7 +25,6 @@ Detalhes para demonstrar:
 
 ## 3:00–5:00 — Modelo semântico e métricas
 
-**[Integrante: __________________]**
 
 Apontar a tabela fato `fato_movimentacoes` e as dimensões. Definir as medidas sem abreviações ambíguas:
 
@@ -49,7 +38,6 @@ Fala-chave: “A regra salarial impede misturar, por exemplo, um valor por hora 
 
 ## 5:00–8:00 — Demonstração ao vivo do dashboard
 
-**[Integrante: __________________]**
 
 Abra `dashboard/projeto_final.pbip` antes da apresentação e deixe a página executiva ativa. Na demonstração:
 
@@ -62,8 +50,6 @@ Abra `dashboard/projeto_final.pbip` antes da apresentação e deixe a página ex
 
 ## 8:00–10:30 — Três conclusões baseadas na base
 
-**[Integrante: __________________]**
-
 1. **Saldo anual positivo:** 486.302 admissões menos 434.242 desligamentos resultam em +52.060 no ano.
 2. **Variação mensal:** outubro concentra o maior saldo, +15.467 (53.430 admissões e 37.963 desligamentos), aproximadamente 29,71% do saldo anual. Dezembro é o único mês negativo, com −7.381 (31.064 admissões e 38.445 desligamentos).
 3. **Diferenças entre perfis e setores:** a faixa de 30 a 39 anos reúne 249.790 movimentações (27,14%); “Outras atividades de serviços” tem saldo +18.962, enquanto Construção tem −3.967.
@@ -72,8 +58,6 @@ Reforçar que essas diferenças descrevem o ano analisado. O conjunto de 2025 n�
 
 ## 10:30–12:00 — Recomendações, limitações e encerramento
 
-**[Integrante: __________________]**
-
 Apresentar as ações:
 
 1. Acompanhar mensalmente saldo e fluxos, com revisão antecipada do fechamento do ano e análise detalhada do pico de outubro.
@@ -81,13 +65,3 @@ Apresentar as ações:
 
 Fechar com as limitações centrais: apenas 2025, registros de movimentação sem identificador individual, quatro idades ausentes e ausência dos arquivos brutos neste workspace. “O dashboard organiza os sinais e indica onde aprofundar; uma série histórica maior e dados complementares são necessários para confirmar recorrência e orientar ações específicas.”
 
-### Divisão de falas do grupo
-
-| Integrante | Bloco(s) | Nome |
-|---|---|---|
-| 1 | Abertura / __________________ | ______________________________ |
-| 2 | Arquitetura / __________________ | ______________________________ |
-| 3 | Dashboard / __________________ | ______________________________ |
-| 4 | Resultados e recomendações / __________________ | ______________________________ |
-
-*Se o grupo tiver menos ou mais de quatro integrantes, ajuste as linhas e mantenha os blocos cobertos.*
